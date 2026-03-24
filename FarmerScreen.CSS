@@ -1,0 +1,137 @@
+:root { 
+    --primary: #10b981; 
+    --primary-glow: rgba(16, 185, 129, 0.6);
+    --white: #ffffff; 
+}
+
+* { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+    font-family: 'Plus Jakarta Sans', sans-serif; 
+}
+
+body, html {
+    height: 100%;
+    overflow: hidden;
+    background: #000;
+}
+
+/* Background Image with Dark Overlay */
+.splash-container {
+    position: relative;
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    align-items: center; /* Vertically Centers */
+    justify-content: center; /* Horizontally Centers */
+    
+    /* நம்ம ப்ராஜெக்ட் பேக்ரவுண்ட் இமேஜ் */
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                url('ChatGPT Image Mar 7, 2026, 12_01_12 PM.jpg'); 
+    background-size: cover;
+    background-position: center;
+    z-index: 1;
+}
+
+/* The Box containing Logo and Text */
+.splash-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: popIn 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Glowing Glassmorphism Logo Wrapper */
+.logo-wrapper {
+    width: 160px;
+    height: 160px;
+    margin-bottom: 25px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1); /* Glass Effect */
+    backdrop-filter: blur(10px);
+    padding: 15px;
+    box-shadow: 0 0 40px var(--primary-glow), inset 0 0 20px rgba(255,255,255,0.2);
+    border: 2px solid rgba(255,255,255,0.3);
+    
+    /* மிதக்கும் அனிமேஷன் */
+    animation: floatLogo 3s ease-in-out infinite;
+}
+
+.splash-logo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid var(--primary);
+}
+
+/* Text Styling */
+.splash-text {
+    color: var(--white);
+    font-size: 3rem;
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin-bottom: 5px;
+    text-shadow: 0 5px 15px rgba(0,0,0,0.5);
+}
+
+.splash-text span {
+    color: var(--primary);
+}
+
+.tagline {
+    color: #cbd5e1;
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    margin-bottom: 40px;
+    text-transform: uppercase;
+}
+
+/* 2026 Premium Double Loader */
+.loader-container {
+    position: relative;
+    width: 60px;
+    height: 60px;
+}
+
+.loader {
+    position: absolute;
+    inset: 0;
+    border: 4px solid rgba(255,255,255,0.1);
+    border-top-color: var(--primary);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    box-shadow: 0 0 15px var(--primary-glow);
+}
+
+/* Inner Spinning Ring */
+.loader::before {
+    content: '';
+    position: absolute;
+    inset: 6px;
+    border: 4px solid transparent;
+    border-bottom-color: var(--white);
+    border-radius: 50%;
+    animation: spin 1.5s ease-in-out infinite reverse;
+}
+
+/* Animations */
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes popIn {
+    0% { opacity: 0; transform: scale(0.8) translateY(30px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes floatLogo {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); } /* கொஞ்சம் மேல ஏறி இறங்கும் */
+}

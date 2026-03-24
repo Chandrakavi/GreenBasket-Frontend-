@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Dashboard | GreenBasket</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="customerShop.css">
+</head>
+<body>
+
+    <div id="toastContainer" class="toast-container"></div>
+
+    <aside class="sidebar">
+        <div class="logo-area">
+            <div class="logo-icon"><i class="fa-solid fa-leaf"></i></div>
+            <h2>Green<span>Basket</span></h2>
+        </div>
+
+        <nav class="menu-items">
+            <p class="menu-label">MAIN MENU</p>
+            <button class="menu-btn active" onclick="switchTab('products', this)"><i class="fa-solid fa-store"></i> Shop Fresh</button>
+            <button class="menu-btn" onclick="switchTab('wholesale', this)"><i class="fa-solid fa-boxes-stacked"></i> Wholesale Deals</button>
+            
+            <p class="menu-label" style="margin-top: 20px;">ORDERS & BILLING</p>
+            <button class="menu-btn" onclick="switchTab('cart', this)"><i class="fa-solid fa-cart-shopping"></i> My Cart <span class="badge" id="cartCount" style="display:none;">0</span></button>
+            <button class="menu-btn" onclick="switchTab('orders', this)"><i class="fa-solid fa-motorcycle"></i> Track Orders</button>
+            
+            <p class="menu-label" style="margin-top: 20px;">ACCOUNT</p>
+            <button class="menu-btn" onclick="switchTab('profile', this)"><i class="fa-solid fa-user-pen"></i> My Profile</button>
+        </nav>
+        
+        <button class="logout-btn" onclick="logoutUser()"><i class="fa-solid fa-power-off"></i> Logout</button>
+    </aside>
+
+    <main class="main-content">
+        
+        <header class="top-nav">
+            <div class="greeting">
+                <h2 id="welcomeText">Dashboard</h2>
+                <p>Welcome back! Check out today's fresh arrivals.</p>
+            </div>
+            <div class="nav-actions">
+                <div class="role-selector">
+                    <i class="fa-solid fa-user-tag"></i>
+                    <select id="userRole" onchange="updateCartUI()">
+                        <option value="customer">Home Customer</option>
+                        <option value="hotel">Hotel / Shop</option>
+                    </select>
+                </div>
+                <div class="search-bar">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="searchInput" placeholder="Search vegetables...">
+                </div>
+            </div>
+        </header>
+
+        <section id="products" class="shop-section active">
+            <div class="section-header">
+                <h3>Live Inventory</h3>
+                <span style="color:var(--text-muted); font-size:0.9rem;"><i class="fa-solid fa-circle" style="color:#10b981; font-size:10px;"></i> Real-time stock from farmers</span>
+            </div>
+            
+            <div class="product-grid" id="vegGrid">
+                <p style="color:var(--text-muted);"><i class="fa-solid fa-spinner fa-spin"></i> Loading fresh inventory...</p>
+            </div>
+        </section>
+
+        <section id="wholesale" class="shop-section">
+            <div class="panel">
+                <div class="section-header">
+                    <h3>Bulk Market (B2B)</h3>
+                </div>
+                <div class="table-wrapper">
+                    <table class="data-table"></table>
+                </div>
+            </div>
+        </section>
+
+        <section id="cart" class="shop-section">
+            <div class="cart-layout">
+                <div class="cart-items-wrapper">
+                    <h3 style="margin-bottom: 20px;">Shopping Cart (<span id="cartTotal">0</span>)</h3>
+                    <div id="cartItems"></div>
+                </div>
+
+                <div id="billingSection" class="billing-wrapper" style="display: none;">
+                    <div class="panel billing-panel">
+                        <h3 style="border-bottom: 1px solid var(--border-light); padding-bottom: 15px; margin-bottom: 15px;">Checkout</h3>
+                        
+                        <div class="location-wrapper" style="display: flex; gap: 8px;">
+                            <div style="position: relative; width: 100%;">
+                                <div class="location-box">
+                                    <i class="fa-solid fa-map-location-dot"></i>
+                                    <input type="text" id="deliveryAddress" placeholder="Search delivery area..." oninput="handleAddressInput()" autocomplete="off">
+                                </div>
+                                <ul id="addressSuggestions" class="suggestions-list"></ul>
+                            </div>
+                            
+                            <button onclick="getUserLiveLocation()" class="auto-locate-btn" title="Use current GPS location">
+                                <i class="fa-solid fa-location-crosshairs"></i>
+                            </button>
+                        </div>
+                        <p id="distanceMsg" class="distance-msg"></p>
+
+                        <div class="bill-summary">
+                            <div class="bill-row"><span>Item Total</span> <strong>₹<span id="cartSubTotal">0</span></strong></div>
+                            <div class="bill-row"><span id="deliveryTypeLabel">Delivery Fee</span> <strong>₹<span id="deliveryChargeDisplay">0</span></strong></div>
+                            <hr class="divider">
+                            <div class="bill-row grand-total"><span>Grand Total</span> <span>₹<span id="finalTotal">0</span></span></div>
+                        </div>
+                        <button class="btn-primary checkout-btn" onclick="placeOrder()"><i class="fa-solid fa-money-bill-wave"></i> Confirm & Pay</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="orders" class="shop-section">
+            <div class="section-header">
+                <h3>Order History & Tracking</h3>
+            </div>
+            <div id="ordersList" style="display: flex; flex-direction: column; gap: 20px;">
+                <div class="panel empty-state">
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                    <h3>No Orders Yet</h3>
+                    <p>Your previous orders and live tracking will appear here.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="profile" class="shop-section">
+            <div class="panel" style="max-width: 600px;" id="profileContent"></div>
+        </section>
+
+    </main>
+
+    <script src="customerShop.js"></script>
+</body>
+</html>

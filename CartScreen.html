@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Dashboard | GreenBasket 2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="CartScreen.css">
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="logo-area">
+            <img src="9c0f0416-72fb-490e-a729-2b0096aaa379.jpg" alt="Logo">
+            <h2>Green<span>Basket</span></h2>
+        </div>
+
+        <div class="menu-items-container">
+            <div class="menu-item active" onclick="switchTab('viewProducts', this)">
+                <div class="icon-box"><i class="fa-solid fa-store"></i></div> View Products
+            </div>
+            <div class="menu-item" onclick="switchTab('cart', this)">
+                <div class="icon-box"><i class="fa-solid fa-cart-shopping"></i></div> My Cart
+            </div>
+            <div class="menu-item" onclick="switchTab('myOrders', this)">
+                <div class="icon-box"><i class="fa-solid fa-box-open"></i></div> My Orders
+            </div>
+            <div class="menu-item" onclick="switchTab('profile', this)">
+                <div class="icon-box"><i class="fa-solid fa-user-gear"></i></div> Profile
+            </div>
+        </div>
+        
+        <div class="menu-item logout" onclick="window.location.href='index.html'">
+            <div class="icon-box"><i class="fa-solid fa-right-from-bracket"></i></div> Logout
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="topbar">
+            <div class="search-container">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" placeholder="Search fresh vegetables..." class="search-bar">
+            </div>
+            <div class="user-profile">
+                <div class="notif-icon" onclick="switchTab('cart', document.querySelectorAll('.menu-item')[1])">
+                    <i class="fa-solid fa-cart-shopping"></i><span class="dot" id="cartBadge">0</span>
+                </div>
+                <div class="avatar"><i class="fa-solid fa-hotel"></i></div>
+                <span>Royal Hotel</span>
+            </div>
+        </div>
+
+        <h1 id="pageTitle" class="section-heading">Fresh Market</h1>
+
+        <div id="viewProducts" class="dash-section active">
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-image-container">
+                        <img src="https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=300&q=80" alt="Tomato" class="product-img">
+                        <span class="stock-badge"><i class="fa-solid fa-boxes-stacked"></i> Stock: 50 KG</span>
+                    </div>
+                    <h3><i class="fa-solid fa-apple-whole" style="color:#ef4444;"></i> Fresh Tomato</h3>
+                    <p class="price"><i class="fa-solid fa-indian-rupee-sign"></i> 40 / KG</p>
+                    <div class="qty-box">
+                        <label><i class="fa-solid fa-weight-scale"></i> Qty (KG):</label>
+                        <input type="number" id="qty-tomato" value="2" min="1" max="50">
+                    </div>
+                    <button class="add-btn" onclick="addToCart('t1', 'Fresh Tomato', 40, 'qty-tomato', 'https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=100&q=80')">
+                        <i class="fa-solid fa-cart-plus"></i> Add to Cart
+                    </button>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image-container">
+                        <img src="https://images.unsplash.com/photo-1618512496248-a07fe83aa8cb?auto=format&fit=crop&w=300&q=80" alt="Onion" class="product-img">
+                        <span class="stock-badge"><i class="fa-solid fa-boxes-stacked"></i> Stock: 120 KG</span>
+                    </div>
+                    <h3><i class="fa-solid fa-circle" style="color:#d946ef;"></i> Red Onion</h3>
+                    <p class="price"><i class="fa-solid fa-indian-rupee-sign"></i> 30 / KG</p>
+                    <div class="qty-box">
+                        <label><i class="fa-solid fa-weight-scale"></i> Qty (KG):</label>
+                        <input type="number" id="qty-onion" value="1" min="1" max="120">
+                    </div>
+                    <button class="add-btn" onclick="addToCart('o1', 'Red Onion', 30, 'qty-onion', 'https://images.unsplash.com/photo-1618512496248-a07fe83aa8cb?auto=format&fit=crop&w=100&q=80')">
+                        <i class="fa-solid fa-cart-plus"></i> Add to Cart
+                    </button>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image-container">
+                        <img src="https://images.unsplash.com/photo-1596265371388-1be25c276a75?auto=format&fit=crop&w=300&q=80" alt="Cabbage" class="product-img">
+                        <span class="stock-badge"><i class="fa-solid fa-boxes-stacked"></i> Stock: 30 KG</span>
+                    </div>
+                    <h3><i class="fa-solid fa-leaf" style="color:#10b981;"></i> Organic Cabbage</h3>
+                    <p class="price"><i class="fa-solid fa-indian-rupee-sign"></i> 25 / KG</p>
+                    <div class="qty-box">
+                        <label><i class="fa-solid fa-weight-scale"></i> Qty (KG):</label>
+                        <input type="number" id="qty-cabbage" value="1" min="1" max="30">
+                    </div>
+                    <button class="add-btn" onclick="addToCart('c1', 'Organic Cabbage', 25, 'qty-cabbage', 'https://images.unsplash.com/photo-1596265371388-1be25c276a75?auto=format&fit=crop&w=100&q=80')">
+                        <i class="fa-solid fa-cart-plus"></i> Add to Cart
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="cart" class="dash-section">
+            <div class="glass-container">
+                <div class="cart-list" id="cartItemsList">
+                    <div style="text-align: center; color: #94a3b8; padding: 40px;">
+                        <i class="fa-solid fa-basket-shopping" style="font-size: 3rem; margin-bottom: 15px;"></i>
+                        <h3>Your cart is empty</h3>
+                        <p>Add fresh vegetables from the market!</p>
+                    </div>
+                </div>
+                
+                <div class="cart-bill-box" id="cartBillBox" style="display: none;">
+                    <div class="bill-row">
+                        <span>Items Total:</span>
+                        <span id="itemsTotal">₹0</span>
+                    </div>
+                    <div class="bill-row">
+                        <span>Delivery Charge:</span>
+                        <span id="deliveryCharge">₹30</span>
+                    </div>
+                    <hr>
+                    <div class="bill-row final-total">
+                        <span>Final Total:</span>
+                        <span id="finalTotal">₹0</span>
+                    </div>
+                    <button class="place-order-btn" onclick="placeOrder()">Place Order <i class="fa-solid fa-credit-card"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <div id="myOrders" class="dash-section">
+            <div class="glass-container">
+                <div class="order-card">
+                    <div class="order-header">
+                        <h4><i class="fa-solid fa-receipt"></i> Order ID: #GB2026-892</h4>
+                        <span class="badge badge-warning"><i class="fa-solid fa-truck-fast"></i> Out for Delivery</span>
+                    </div>
+                    <p class="order-items">Items: Red Onion (50KG)</p>
+                    <p class="order-total">Total: ₹1,750</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="profile" class="dash-section">
+            <div class="profile-id-card">
+                <div class="profile-cover"></div>
+                
+                <div class="profile-info-container">
+                    <div class="profile-avatar-new">
+                        <i class="fa-solid fa-hotel"></i>
+                    </div>
+                    
+                    <h2 class="profile-name">Royal Hotel</h2>
+                    <p class="profile-type">Premium Buyer Account</p>
+
+                    <div class="profile-grid">
+                        <div class="info-box">
+                            <i class="fa-solid fa-user-tie"></i>
+                            <div>
+                                <span>Owner Name</span>
+                                <h4>Mr. Kumar</h4>
+                            </div>
+                        </div>
+                        <div class="info-box">
+                            <i class="fa-solid fa-phone"></i>
+                            <div>
+                                <span>Phone Number</span>
+                                <h4>+91 98765 43210</h4>
+                            </div>
+                        </div>
+                        <div class="info-box">
+                            <i class="fa-solid fa-envelope"></i>
+                            <div>
+                                <span>Email Address</span>
+                                <h4>contact@royalhotel.com</h4>
+                            </div>
+                        </div>
+                        <div class="info-box">
+                            <i class="fa-solid fa-map-location-dot"></i>
+                            <div>
+                                <span>Delivery Address</span>
+                                <h4>123, Main Road, Coimbatore</h4>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="edit-profile-btn"><i class="fa-solid fa-pen-to-square"></i> Edit Profile Info</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="CartScreen.js"></script>
+</body>
+</html>

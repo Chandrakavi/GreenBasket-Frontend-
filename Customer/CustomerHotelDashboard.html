@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GreenBasket | Fresh Shop</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="CustomerHotelDashboard.css">
+</head>
+<body>
+
+    <nav class="shop-nav">
+        <div class="logo-area">
+            <img src="9c0f0416-72fb-490e-a729-2b0096aaa379.jpg" alt="Logo">
+            <h2>Green<span>Basket</span></h2>
+        </div>
+        <div class="nav-actions">
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" placeholder="Search for fresh veggies...">
+            </div>
+            <button class="cart-btn" onclick="toggleCart()">
+                <i class="fa-solid fa-cart-shopping"></i> Cart
+                <span class="cart-badge" id="cartCount">0</span>
+            </button>
+            <div class="user-profile">
+                <div class="avatar"><i class="fa-solid fa-user"></i></div>
+            </div>
+            <button class="logout-btn" onclick="window.location.href='index.html'"><i class="fa-solid fa-right-from-bracket"></i></button>
+        </div>
+    </nav>
+
+    <main class="shop-container">
+        <div class="shop-header">
+            <h1>Farm Fresh Vegetables 🍅🥬</h1>
+            <p>Directly from local farmers to your kitchen.</p>
+        </div>
+
+        <div class="product-grid" id="productGrid">
+            <div style="text-align: center; width: 100%; grid-column: 1 / -1; padding: 50px;">
+                <h2 style="color: #64748b;"><i class="fa-solid fa-spinner fa-spin"></i> Loading Fresh Products...</h2>
+            </div>
+        </div>
+    </main>
+
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h2>Your Cart <i class="fa-solid fa-basket-shopping"></i></h2>
+            <button class="close-cart" onclick="toggleCart()"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        
+        <div class="cart-items" id="cartItems">
+            <div class="empty-cart" id="emptyCartMsg">
+                <i class="fa-solid fa-cart-arrow-down"></i>
+                <p>Your cart is empty!</p>
+            </div>
+        </div>
+
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total Amount:</span>
+                <h2 id="cartTotalDisplay">₹0</h2>
+            </div>
+            <div class="checkout-box">
+                <textarea id="deliveryAddress" placeholder="Enter your full delivery address..." rows="3"></textarea>
+                <button class="checkout-btn" onclick="placeOrder()">Place Order <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+
+    <script src="CustomerHotelDashboard.js"></script>
+</body>
+</html>

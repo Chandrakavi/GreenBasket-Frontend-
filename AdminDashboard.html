@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super Admin | GreenBasket</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="adminDashboard.css">
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="logo-area">
+            <img src="9c0f0416-72fb-490e-a729-2b0096aaa379.jpg" alt="Logo">
+            <h2>Green<span>Admin</span></h2>
+        </div>
+        
+        <div class="menu-items">
+            <button class="menu-btn active" onclick="switchTab('dashboard', this)"><i class="fa-solid fa-chart-pie"></i> Overview</button>
+            <button class="menu-btn" onclick="switchTab('approvals', this)"><i class="fa-solid fa-user-shield"></i> Pending Approvals <span class="badge" id="pendingBadge">0</span></button>
+            <button class="menu-btn" onclick="switchTab('products', this)"><i class="fa-solid fa-leaf"></i> Product Management</button>
+            <button class="menu-btn" onclick="switchTab('orders', this)"><i class="fa-solid fa-cart-flatbed"></i> Order Management</button>
+            <button class="menu-btn" onclick="switchTab('delivery', this)"><i class="fa-solid fa-motorcycle"></i> Delivery & Map</button>
+            <button class="menu-btn" onclick="switchTab('users', this)"><i class="fa-solid fa-users-gear"></i> User Management</button>
+            <button class="menu-btn" onclick="switchTab('reports', this)"><i class="fa-solid fa-file-invoice-dollar"></i> Reports</button>
+            <button class="menu-btn" onclick="switchTab('settings', this)"><i class="fa-solid fa-gear"></i> Settings</button>
+        </div>
+        
+        <button class="logout-btn" onclick="window.location.href='index.html'"><i class="fa-solid fa-power-off"></i> Logout</button>
+    </div>
+
+    <div class="main-content">
+        <div class="top-nav">
+            <h1 id="pageTitle">Dashboard Overview</h1>
+            <div class="admin-profile">
+                <i class="fa-solid fa-bell"></i>
+                <div class="avatar">SA</div>
+                <span>Super Admin</span>
+            </div>
+        </div>
+
+        <div id="dashboard" class="admin-section active">
+            <div class="stats-grid">
+                <div class="stat-card"><i class="fa-solid fa-tractor" style="color:#f59e0b; background:#fef3c7;"></i><div><h3>120</h3><p>Total Farmers</p></div></div>
+                <div class="stat-card"><i class="fa-solid fa-users" style="color:#3b82f6; background:#dbeafe;"></i><div><h3>450</h3><p>Total Customers</p></div></div>
+                <div class="stat-card"><i class="fa-solid fa-shop" style="color:#8b5cf6; background:#ede9fe;"></i><div><h3>35</h3><p>Total Hotels/Shops</p></div></div>
+                <div class="stat-card"><i class="fa-solid fa-box-open" style="color:#10b981; background:#d1fae5;"></i><div><h3 id="dashOrderCount">85</h3><p>Orders Today</p></div></div>
+                <div class="stat-card"><i class="fa-solid fa-carrot" style="color:#ef4444; background:#fee2e2;"></i><div><h3>42</h3><p>Available Products</p></div></div>
+                <div class="stat-card"><i class="fa-solid fa-indian-rupee-sign" style="color:#10b981; background:#d1fae5;"></i><div><h3 id="dashRevenue">₹ 24,500</h3><p>Today's Revenue</p></div></div>
+            </div>
+        </div>
+
+        <div id="approvals" class="admin-section">
+            <div class="panel">
+                <h2>New Delivery Partners & Farmers Waiting</h2>
+                <p style="color: #64748b; margin-bottom: 20px;">Users cannot login until you approve them here.</p>
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr><th>Name</th><th>Role</th><th>Phone</th><th>Status</th><th>Action</th></tr>
+                        </thead>
+                        <tbody id="pendingTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div id="products" class="admin-section">
+            <div class="panel">
+                <h2>All Vegetables / Stock</h2>
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr><th>Product Name</th><th>Price / KG</th><th>Stock (KG)</th><th>Farmer Name</th><th>Status</th><th>Action</th></tr>
+                        </thead>
+                        <tbody id="productsTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div id="orders" class="admin-section">
+            <div class="panel">
+                <h2>Live Orders</h2>
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr><th>Order ID</th><th>Customer</th><th>Items</th><th>Status</th><th>Action</th></tr>
+                        </thead>
+                        <tbody id="ordersTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div id="delivery" class="admin-section">
+            <div class="panel">
+                <h2>Assign Delivery Boy</h2>
+                <div class="assign-box">
+                    <p><strong>Order #1001</strong> (To: Anna Nagar) ➡️ </p>
+                    <select class="status-dropdown"><option>Select Delivery Boy</option><option>Ravi (Available)</option><option>Suresh (Busy)</option></select>
+                    <button class="btn-approve">Assign Order</button>
+                </div>
+                
+                <h3 style="margin-top: 30px; margin-bottom: 15px; color: #0f172a;">Live Tracking Map 📍</h3>
+                <div class="map-placeholder">
+                    <iframe src="https://maps.google.com/maps?q=chennai&t=&z=11&ie=UTF8&iwloc=&output=embed" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+
+        <div id="users" class="admin-section">
+            <div class="panel">
+                <h2>Manage All Users</h2>
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr><th>User Name</th><th>Role</th><th>Phone</th><th>Status</th><th>Action</th></tr>
+                        </thead>
+                        <tbody id="usersTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div id="reports" class="admin-section">
+            <div class="panel">
+                <h2>Business Reports</h2>
+                <div class="stats-grid">
+                    <div class="stat-card"><div><h3>2,450</h3><p>Monthly Orders</p></div></div>
+                    <div class="stat-card"><div><h3>₹ 4,50,000</h3><p>Total Revenue (This Month)</p></div></div>
+                    <div class="stat-card"><div><h3>Tomato 🍅</h3><p>Top Selling Product</p></div></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="settings" class="admin-section">
+            <div class="panel" style="max-width: 600px;">
+                <h2>App Settings</h2>
+                <div class="input-group">
+                    <label>App Name</label>
+                    <input type="text" value="GreenBasket" class="form-input">
+                </div>
+                <div class="input-group">
+                    <label>Minimum Order Amount (₹)</label>
+                    <input type="number" value="100" class="form-input">
+                </div>
+                <div class="input-group">
+                    <label>Fixed Delivery Charge (₹)</label>
+                    <input type="number" id="adminDeliveryFeeInput" value="40" class="form-input">
+                </div>
+                <div class="input-group">
+                    <label>Contact Number (Support)</label>
+                    <input type="text" value="+91 98765 43210" class="form-input">
+                </div>
+                <button class="btn-approve" onclick="saveAdminSettings()" style="width: 100%; padding: 15px; font-size: 1rem;">Save Settings</button>
+            </div>
+        </div>
+
+    </div>
+
+    <div id="adminPopup" class="custom-popup">
+        <div class="popup-content">
+            <div id="popupIcon" class="popup-icon"><i class="fa-solid fa-circle-info"></i></div>
+            <h3 id="popupTitle">Title</h3>
+            <p id="popupMessage">Message</p>
+            <div id="popupActionButtons">
+                <button class="popup-btn" onclick="closeAdminPopup()">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="adminDashboard.js"></script>
+</body>
+</html>

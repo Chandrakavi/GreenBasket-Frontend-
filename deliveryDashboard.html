@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delivery Partner | GreenBasket</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="deliveryDashboard.css">
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="logo-area">
+            <img src="9c0f0416-72fb-490e-a729-2b0096aaa379.jpg" alt="Logo">
+            <h2>Green<span>Rider</span></h2>
+        </div>
+
+        <div class="menu-items-container">
+            <div class="menu-item active" onclick="switchTab('dashboard', this)">
+                <div class="icon-box"><i class="fa-solid fa-motorcycle"></i></div> My Dashboard
+            </div>
+            <div class="menu-item" onclick="switchTab('pickups', this)">
+                <div class="icon-box"><i class="fa-solid fa-tractor"></i></div> Farm Pickups
+            </div>
+            <div class="menu-item" onclick="switchTab('deliveries', this)">
+                <div class="icon-box"><i class="fa-solid fa-box-open"></i></div> Customer Deliveries
+            </div>
+            <div class="menu-item" onclick="switchTab('earnings', this)">
+                <div class="icon-box"><i class="fa-solid fa-wallet"></i></div> My Earnings
+            </div>
+            <div class="menu-item" onclick="switchTab('profile', this)">
+                <div class="icon-box"><i class="fa-solid fa-user-gear"></i></div> Profile Settings
+            </div>
+        </div>
+        
+        <div class="menu-item logout" onclick="logout()">
+            <div class="icon-box"><i class="fa-solid fa-right-from-bracket"></i></div> Logout
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="topbar">
+            <div>
+                <p class="greeting" id="topGreeting">Hello, Rider 👋</p>
+                <h1 id="pageTitle">My Dashboard</h1>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div class="status-toggle">
+                    <span style="font-weight:700; color:#475569; margin-right:10px;">Duty Status:</span>
+                    <label class="switch">
+                        <input type="checkbox" checked onchange="toggleDuty(this)">
+                        <span class="slider round"></span>
+                    </label>
+                    <span id="dutyText" style="color:#10b981; font-weight:800; margin-left:10px;">Online</span>
+                </div>
+                <div class="user-profile">
+                    <div class="avatar" id="topAvatar">R</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="dashboard" class="dash-section active">
+            <div class="stats-grid">
+                <div class="stat-card"><i class="fa-solid fa-boxes-stacked" style="color:#3b82f6; background:#dbeafe;"></i><div><h3>5</h3><p>Pending Tasks</p></div></div>
+                <div class="stat-card"><i class="fa-solid fa-check-double" style="color:#10b981; background:#d1fae5;"></i><div><h3>12</h3><p>Completed Today</p></div></div>
+                <div class="stat-card"><i class="fa-solid fa-indian-rupee-sign" style="color:#f59e0b; background:#fef3c7;"></i><div><h3>₹ 450</h3><p>Today's Earnings</p></div></div>
+            </div>
+            
+            <div class="form-card" style="margin-top:30px;">
+                <h3><i class="fa-solid fa-bolt" style="color:#f59e0b;"></i> New Task Alert!</h3>
+                <p style="color:#64748b; margin-bottom: 15px;">Admin has assigned you a new farm pickup.</p>
+                <button class="btn-approve" onclick="switchTab('pickups', document.querySelectorAll('.menu-item')[1])">View Task</button>
+            </div>
+        </div>
+
+        <div id="pickups" class="dash-section">
+            <h2 style="margin-bottom:20px; color:#1e293b;">Tasks: Pick from Farmers 👨‍🌾</h2>
+            <div class="task-card">
+                <div class="task-header">
+                    <span class="badge pickup-badge">PICKUP</span>
+                    <strong>Order #F-102</strong>
+                </div>
+                <div class="task-body">
+                    <h3>Farmer: Selvam</h3>
+                    <p><i class="fa-solid fa-location-dot" style="color:#ef4444;"></i> Anna Nagar Farm, Plot 45</p>
+                    <p><i class="fa-solid fa-box"></i> <strong>Items:</strong> 100 KG Tomato</p>
+                </div>
+                <div class="task-actions">
+                    <button class="btn-map" onclick="openMap()"><i class="fa-solid fa-location-arrow"></i> Navigate Map</button>
+                    <button class="btn-success" onclick="markPickedUp(this)"><i class="fa-solid fa-check"></i> Mark as Picked Up</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="deliveries" class="dash-section">
+            <h2 style="margin-bottom:20px; color:#1e293b;">Tasks: Deliver to Customers 🛒</h2>
+            <div class="task-card">
+                <div class="task-header">
+                    <span class="badge delivery-badge">DELIVERY</span>
+                    <strong>Order #C-505</strong>
+                </div>
+                <div class="task-body">
+                    <h3>Customer: Karthik</h3>
+                    <p><i class="fa-solid fa-location-dot" style="color:#ef4444;"></i> 12, Main Street, TN Nagar</p>
+                    <p><i class="fa-solid fa-box"></i> <strong>Items:</strong> 2 KG Tomato, 1 KG Onion</p>
+                    <p style="margin-top:10px;"><strong style="color:#10b981;">Collect Cash: ₹ 110</strong></p>
+                </div>
+                <div class="task-actions">
+                    <button class="btn-map" onclick="openMap()"><i class="fa-solid fa-phone"></i> Call</button>
+                    <button class="btn-success" onclick="markDelivered(this)"><i class="fa-solid fa-check-double"></i> Mark Delivered & Cash</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="earnings" class="dash-section">
+            <div class="form-card" style="text-align:center; padding: 50px;">
+                <i class="fa-solid fa-wallet" style="font-size:4rem; color:#10b981; margin-bottom:20px;"></i>
+                <h2>Total Earnings: ₹ 4,500</h2>
+                <p style="color:#64748b;">Earnings will be settled to your bank account every Monday.</p>
+            </div>
+        </div>
+
+        <div id="profile" class="dash-section">
+            
+            <div class="form-card" style="max-width: 800px; margin: 0 auto;">
+                <div style="display: flex; align-items: center; gap: 20px; border-bottom: 1px solid #f1f5f9; padding-bottom: 20px; margin-bottom: 30px;">
+                    <div style="font-size: 1.8rem; background: #d1fae5; color: #10b981; width: 60px; height: 60px; display: flex; justify-content: center; align-items: center; border-radius: 16px;"><i class="fa-solid fa-user-pen"></i></div>
+                    <div>
+                        <h3 style="font-size: 1.4rem; font-weight: 800; color: #1e293b;">Personal Details</h3>
+                        <p style="color: #64748b; font-size: 0.9rem; font-weight: 600;">You can update these directly.</p>
+                    </div>
+                </div>
+                
+                <form id="profileForm" onsubmit="updateProfile(event)">
+                    <div class="input-group">
+                        <label>Full Name</label>
+                        <div class="input-wrapper"><i class="fa-solid fa-user"></i><input type="text" id="editName" class="form-input" required></div>
+                    </div>
+                    <div class="grid-2">
+                        <div class="input-group">
+                            <label>Phone Number</label>
+                            <div class="input-wrapper"><i class="fa-solid fa-phone"></i><input type="text" id="editPhone" class="form-input" required></div>
+                        </div>
+                        <div class="input-group">
+                            <label>Email Address</label>
+                            <div class="input-wrapper"><i class="fa-solid fa-envelope"></i><input type="email" id="editEmail" class="form-input" required></div>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label>Account Password</label>
+                        <div class="input-wrapper"><i class="fa-solid fa-lock"></i><input type="text" id="editPassword" class="form-input" required></div>
+                    </div>
+                    <button type="submit" class="submit-btn" style="background: #3b82f6;">
+                        Save Personal Changes <i class="fa-solid fa-floppy-disk"></i>
+                    </button>
+                </form>
+            </div>
+
+            <div class="form-card" style="max-width: 800px; margin: 30px auto 0;">
+                <div style="display: flex; align-items: center; gap: 20px; border-bottom: 1px solid #fef3c7; padding-bottom: 20px; margin-bottom: 30px;">
+                    <div style="font-size: 1.5rem; background: #fef3c7; color: #d97706; width: 50px; height: 50px; display: flex; justify-content: center; align-items: center; border-radius: 16px;"><i class="fa-solid fa-motorcycle"></i></div>
+                    <div>
+                        <h3 style="font-size: 1.3rem; font-weight: 800; color: #1e293b;">Vehicle & License Details</h3>
+                        <p style="color: #d97706; font-size: 0.85rem; font-weight: 700;"><i class="fa-solid fa-shield-halved"></i> Changes here require Admin Approval for security.</p>
+                    </div>
+                </div>
+                
+                <form id="vehicleForm" onsubmit="requestVehicleUpdate(event)">
+                    <div class="grid-2">
+                        <div class="input-group">
+                            <label>Vehicle Number</label>
+                            <div class="input-wrapper"><i class="fa-solid fa-hashtag"></i><input type="text" id="editVehicle" class="form-input" placeholder="e.g. TN 01 AB 1234" required></div>
+                        </div>
+                        <div class="input-group">
+                            <label>Driving License No.</label>
+                            <div class="input-wrapper"><i class="fa-solid fa-id-card"></i><input type="text" id="editLicense" class="form-input" required></div>
+                        </div>
+                    </div>
+                    <button type="submit" class="submit-btn" style="background: #f59e0b; color: white;">
+                        Request Admin Approval <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </form>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="customPopup" class="custom-popup">
+        <div class="popup-content">
+            <div id="popupIcon" class="popup-icon"><i class="fa-solid fa-circle-info"></i></div>
+            <h3 id="popupTitle">Title</h3>
+            <p id="popupMessage">Message</p>
+            <button class="popup-btn" onclick="closePopup()">OK</button>
+        </div>
+    </div>
+
+    <script src="deliveryDashboard.js"></script>
+</body>
+</html>

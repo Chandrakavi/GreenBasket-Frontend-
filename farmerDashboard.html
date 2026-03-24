@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farmer Dashboard | GreenBasket</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="farmerDashboard.css">
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="logo-area">
+            <img src="9c0f0416-72fb-490e-a729-2b0096aaa379.jpg" alt="Logo">
+            <h2>Green<span>Basket</span></h2>
+        </div>
+
+        <div class="menu-items-container">
+            <div class="menu-item active" onclick="switchTab('addProduct', this)">
+                <div class="icon-box"><i class="fa-solid fa-seedling"></i></div> Add Product
+            </div>
+            <div class="menu-item" onclick="switchTab('myProducts', this)">
+                <div class="icon-box"><i class="fa-solid fa-boxes-stacked"></i></div> My Products
+            </div>
+            <div class="menu-item" onclick="switchTab('salesHistory', this)">
+                <div class="icon-box"><i class="fa-solid fa-chart-line"></i></div> Sales History
+            </div>
+            <div class="menu-item" onclick="switchTab('profile', this)">
+                <div class="icon-box"><i class="fa-solid fa-user-gear"></i></div> Profile Settings
+            </div>
+        </div>
+        
+        <div class="menu-item logout" onclick="logout()">
+            <div class="icon-box"><i class="fa-solid fa-right-from-bracket"></i></div> Logout
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="topbar">
+            <div>
+                <p class="greeting" id="topGreeting">Hello, Farmer 👋</p>
+                <h1 id="pageTitle">Add New Harvest</h1>
+            </div>
+            <div class="user-profile">
+                <div class="notif-icon"><i class="fa-solid fa-bell"></i><span class="dot"></span></div>
+                <div class="avatar" id="topAvatar">F</div>
+                <span>Farmer Account</span>
+            </div>
+        </div>
+
+        <div id="addProduct" class="dash-section active">
+            <div class="form-card">
+                <div class="card-header">
+                    <div class="header-icon"><i class="fa-solid fa-leaf"></i></div>
+                    <div>
+                        <h3>List Your Produce</h3>
+                        <p>Enter the details of your harvest directly to GreenBasket.</p>
+                    </div>
+                </div>
+                
+                <form id="productForm" onsubmit="submitProduct(event)">
+                    <div class="input-group">
+                        <label>Vegetable Name</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-carrot"></i>
+                            <input type="text" id="vegName" class="form-input" placeholder="E.g., Tomato, Onion, Cabbage" required>
+                        </div>
+                    </div>
+
+                    <div class="grid-2">
+                        <div class="input-group">
+                            <label>Quantity Available (KG)</label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-scale-balanced"></i>
+                                <input type="number" id="vegQty" class="form-input" placeholder="E.g., 50" required>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label>Expected Price per KG (₹)</label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-indian-rupee-sign"></i>
+                                <input type="number" id="vegPrice" class="form-input" placeholder="E.g., 40" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                        Submit Product to Admin <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div id="myProducts" class="dash-section">
+            <div id="productListContainer">
+                <div class="empty-state form-card">
+                    <div class="empty-icon"><i class="fa-solid fa-boxes-stacked"></i></div>
+                    <h2>Loading Your Inventory...</h2>
+                </div>
+            </div>
+        </div>
+
+        <div id="salesHistory" class="dash-section">
+            <div class="empty-state form-card">
+                <div class="empty-icon"><i class="fa-solid fa-chart-line"></i></div>
+                <h2>No Earnings Yet</h2>
+                <p>Complete your first sale to see your total revenue and history.</p>
+            </div>
+        </div>
+
+        <div id="profile" class="dash-section">
+            <div class="form-card">
+                <div class="card-header">
+                    <div class="header-icon"><i class="fa-solid fa-user-pen"></i></div>
+                    <div>
+                        <h3>Edit Profile Details</h3>
+                        <p>Update your personal info, email, and password here.</p>
+                    </div>
+                </div>
+                
+                <form id="profileForm" onsubmit="updateProfile(event)">
+                    <div class="input-group">
+                        <label>Full Name</label>
+                        <div class="input-wrapper"><i class="fa-solid fa-user"></i><input type="text" id="editName" class="form-input" required></div>
+                    </div>
+                    <div class="grid-2">
+                        <div class="input-group">
+                            <label>Phone Number</label>
+                            <div class="input-wrapper"><i class="fa-solid fa-phone"></i><input type="text" id="editPhone" class="form-input" required></div>
+                        </div>
+                        <div class="input-group">
+                            <label>Email Address</label>
+                            <div class="input-wrapper"><i class="fa-solid fa-envelope"></i><input type="email" id="editEmail" class="form-input" required></div>
+                        </div>
+                    </div>
+                    <div class="grid-2">
+                        <div class="input-group">
+                            <label>Village / City</label>
+                            <div class="input-wrapper"><i class="fa-solid fa-house"></i><input type="text" id="editVillage" class="form-input"></div>
+                        </div>
+                        <div class="input-group">
+                            <label>Farm Location</label>
+                            <div class="input-wrapper"><i class="fa-solid fa-location-dot"></i><input type="text" id="editFarm" class="form-input"></div>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label>Account Password</label>
+                        <div class="input-wrapper"><i class="fa-solid fa-lock"></i><input type="text" id="editPassword" class="form-input" required></div>
+                    </div>
+                    <button type="submit" class="submit-btn" style="background: #3b82f6;">
+                        Save Profile Changes <i class="fa-solid fa-floppy-disk"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+    </div>
+
+    <div id="customPopup" class="custom-popup">
+        <div class="popup-content">
+            <div id="popupIcon" class="popup-icon"><i class="fa-solid fa-circle-info"></i></div>
+            <h3 id="popupTitle">Title</h3>
+            <p id="popupMessage">Message</p>
+            <button class="popup-btn" onclick="closePopup()">OK</button>
+        </div>
+    </div>
+
+    <script src="farmerDashboard.js"></script>
+</body>
+</html>
