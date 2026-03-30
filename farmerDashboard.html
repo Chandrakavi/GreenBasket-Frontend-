@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Farmer Dashboard | GreenBasket</title>
+    <title>Farmer App | GreenBasket</title>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
     <link rel="stylesheet" href="farmerDashboard.css">
@@ -21,13 +21,13 @@
                 <div class="icon-box"><i class="fa-solid fa-seedling"></i></div> Add Product
             </div>
             <div class="menu-item" onclick="switchTab('myProducts', this)">
-                <div class="icon-box"><i class="fa-solid fa-boxes-stacked"></i></div> My Products
+                <div class="icon-box"><i class="fa-solid fa-boxes-stacked"></i></div> Active Products
             </div>
             <div class="menu-item" onclick="switchTab('salesHistory', this)">
-                <div class="icon-box"><i class="fa-solid fa-chart-line"></i></div> Sales History
+                <div class="icon-box"><i class="fa-solid fa-chart-line"></i></div> Earnings
             </div>
             <div class="menu-item" onclick="switchTab('profile', this)">
-                <div class="icon-box"><i class="fa-solid fa-user-gear"></i></div> Profile Settings
+                <div class="icon-box"><i class="fa-solid fa-user-gear"></i></div> Profile
             </div>
         </div>
         
@@ -39,84 +39,173 @@
     <div class="main-content">
         <div class="topbar">
             <div>
-                <p class="greeting" id="topGreeting">Hello, Farmer 👋</p>
-                <h1 id="pageTitle">Add New Harvest</h1>
+                <p class="greeting" id="topGreeting">Hello 👋</p>
+                <h1 id="pageTitle">Add Harvest</h1>
             </div>
             <div class="user-profile">
                 <div class="notif-icon"><i class="fa-solid fa-bell"></i><span class="dot"></span></div>
                 <div class="avatar" id="topAvatar">F</div>
-                <span>Farmer Account</span>
             </div>
         </div>
 
         <div id="addProduct" class="dash-section active">
             <div class="form-card">
-                <div class="card-header">
-                    <div class="header-icon"><i class="fa-solid fa-leaf"></i></div>
+                <div class="card-header" style="margin-bottom: 15px;">
+                    <div class="header-icon" style="background: none; padding: 0;">
+                        <img src="9c0f0416-72fb-490e-a729-2b0096aaa379.jpg" alt="Logo" style="width: 100%; height: 100%; object-fit: cover; border-radius: 8px;">
+                    </div>
                     <div>
-                        <h3>List Your Produce</h3>
-                        <p>Enter the details of your harvest directly to GreenBasket.</p>
+                        <h3>List Produce</h3>
                     </div>
                 </div>
                 
                 <form id="productForm" onsubmit="submitProduct(event)">
+                    
                     <div class="input-group">
                         <label>Vegetable Name</label>
                         <div class="input-wrapper">
                             <i class="fa-solid fa-carrot"></i>
-                            <input type="text" id="vegName" class="form-input" placeholder="E.g., Tomato, Onion, Cabbage" required>
+                            <select id="vegName" class="form-input" required style="cursor: pointer; appearance: none;">
+                                <option value="" disabled selected>-- Select Vegetable --</option>
+                                <option value="Tomato">Tomato 🍅</option>
+                                <option value="Onion">Onion 🧅</option>
+                                <option value="Potato">Potato 🥔</option>
+                                <option value="Carrot">Carrot 🥕</option>
+                                <option value="Cabbage">Cabbage 🥬</option>
+                                <option value="Cauliflower">Cauliflower 🥦</option>
+                                <option value="Brinjal">Brinjal / Eggplant 🍆</option>
+                                <option value="Chilli">Green Chilli 🌶️</option>
+                                <option value="Garlic">Garlic 🧄</option>
+                                <option value="Ginger">Ginger 🫚</option>
+                                <option value="Lady Finger">Lady's Finger (Okra)</option>
+                                <option value="Cucumber">Cucumber 🥒</option>
+                                <option value="Bitter Gourd">Bitter Gourd</option>
+                                <option value="Bottle Gourd">Bottle Gourd</option>
+                                <option value="Drumstick">Drumstick</option>
+                                <option value="Beans">Beans 🫛</option>
+                                <option value="Peas">Green Peas 🫛</option>
+                                <option value="Corn">Sweet Corn 🌽</option>
+                                <option value="Beetroot">Beetroot</option>
+                                <option value="Radish">Radish</option>
+                                <option value="Spinach">Spinach / Keerai 🥬</option>
+                                <option value="Mushroom">Mushroom 🍄</option>
+                                <option value="Lemon">Lemon 🍋</option>
+                            </select>
                         </div>
                     </div>
 
                     <div class="grid-2">
                         <div class="input-group">
-                            <label>Quantity Available (KG)</label>
+                            <label>Quantity (KG)</label>
                             <div class="input-wrapper">
                                 <i class="fa-solid fa-scale-balanced"></i>
-                                <input type="number" id="vegQty" class="form-input" placeholder="E.g., 50" required>
+                                <input type="number" id="vegQty" class="form-input" placeholder="0" required>
                             </div>
                         </div>
 
                         <div class="input-group">
-                            <label>Expected Price per KG (₹)</label>
+                            <label>Price / KG (₹)</label>
                             <div class="input-wrapper">
                                 <i class="fa-solid fa-indian-rupee-sign"></i>
-                                <input type="number" id="vegPrice" class="form-input" placeholder="E.g., 40" required>
+                                <input type="number" id="vegPrice" class="form-input" placeholder="0" required>
                             </div>
                         </div>
                     </div>
 
-                    <button type="submit" class="submit-btn">
-                        Submit Product to Admin <i class="fa-solid fa-paper-plane"></i>
+                    <div style="background: #ecfdf5; padding: 15px 20px; border-radius: 12px; margin-top: 5px; display: flex; justify-content: space-between; align-items: center; border: 1px dashed #10b981;">
+                        <strong style="color: var(--primary-dark); font-size: 1.1rem;">Total Value:</strong>
+                        <span id="totalCalcValue" style="font-size: 1.5rem; color: #10b981; font-weight: 800;">₹ 0</span>
+                    </div>
+
+                    <div class="input-group" style="margin-top: 20px; background: #f8fafc; padding: 15px; border-radius: 12px; border: 1px solid var(--border-color);">
+                        <label style="margin-bottom: 12px; font-size: 1.05rem;"><i class="fa-solid fa-wallet" style="color: var(--primary);"></i> Payment Method</label>
+                        
+                        <div class="radio-group" style="display: flex; gap: 20px; flex-wrap: wrap;">
+                            <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 700; color: var(--text-main);">
+                                <input type="radio" name="paymentOption" value="Cash in Hand" checked style="width: 18px; height: 18px; accent-color: var(--primary);">
+                                <i class="fa-solid fa-money-bill-wave" style="color: #10b981; font-size: 1.2rem;"></i> Cash
+                            </label>
+
+                            <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 700; color: var(--text-main);">
+                                <input type="radio" name="paymentOption" value="GPay / UPI" style="width: 18px; height: 18px; accent-color: #3b82f6;">
+                                <i class="fa-brands fa-google-pay" style="color: #3b82f6; font-size: 1.4rem;"></i> UPI
+                            </label>
+
+                            <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 700; color: var(--text-main);">
+                                <input type="radio" name="paymentOption" value="Bank Transfer" style="width: 18px; height: 18px; accent-color: #8b5cf6;">
+                                <i class="fa-solid fa-building-columns" style="color: #8b5cf6; font-size: 1.2rem;"></i> Bank
+                            </label>
+                        </div>
+
+                        <div id="paymentDetailsBox" style="display: none; margin-top: 15px; padding: 15px; background: white; border-radius: 10px; border: 1px dashed #cbd5e1;">
+                            <div id="gpayInputBox" style="display: none;">
+                                <label style="font-size: 0.9rem; color: var(--text-muted); font-weight: 700;">UPI ID / Number</label>
+                                <input type="text" id="upiIdStr" class="form-input" placeholder="UPI ID" style="margin-top: 8px; padding: 10px 15px;">
+                            </div>
+                            <div id="bankInputBox" style="display: none;">
+                                <label style="font-size: 0.9rem; color: var(--text-muted); font-weight: 700;">Account Name</label>
+                                <input type="text" id="bankAccName" class="form-input" placeholder="Name" style="margin-top: 8px; margin-bottom: 12px; padding: 10px 15px;">
+                                <label style="font-size: 0.9rem; color: var(--text-muted); font-weight: 700;">Account Number</label>
+                                <input type="text" id="bankAccNo" class="form-input" placeholder="A/C Number" style="margin-top: 8px; margin-bottom: 12px; padding: 10px 15px;">
+                                <label style="font-size: 0.9rem; color: var(--text-muted); font-weight: 700;">IFSC Code</label>
+                                <input type="text" id="bankIfsc" class="form-input" placeholder="IFSC" style="margin-top: 8px; padding: 10px 15px;">
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="submit-btn" style="margin-top: 25px;">
+                        Submit <i class="fa-solid fa-paper-plane"></i>
                     </button>
                 </form>
             </div>
         </div>
 
         <div id="myProducts" class="dash-section">
+            
+            <div style="background: linear-gradient(135deg, #10b981, #059669); color: white; padding: 20px 25px; border-radius: 15px; margin-bottom: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 15px rgba(16,185,129,0.3);">
+                <div>
+                    <h3 style="margin-bottom: 5px; font-weight: 800; font-size: 1.2rem;">Pickup Code</h3>
+                    <p style="font-size: 0.85rem; opacity: 0.9;"><i class="fa-solid fa-triangle-exclamation"></i> Show to Delivery Executive</p>
+                </div>
+                <div style="background: rgba(255,255,255,0.2); padding: 10px 20px; border-radius: 10px; font-size: 1.5rem; font-weight: 800; letter-spacing: 2px; border: 1px dashed rgba(255,255,255,0.6); display: flex; align-items: center;">
+                    <i class="fa-solid fa-qrcode" style="margin-right: 10px; font-size: 1.2rem;"></i><span id="farmerSecretCode">GB-XXXX</span>
+                </div>
+            </div>
+
             <div id="productListContainer">
                 <div class="empty-state form-card">
-                    <div class="empty-icon"><i class="fa-solid fa-boxes-stacked"></i></div>
-                    <h2>Loading Your Inventory...</h2>
+                    <div class="empty-icon"><i class="fa-solid fa-spinner fa-spin"></i></div>
+                    <h2>Loading...</h2>
                 </div>
             </div>
         </div>
 
         <div id="salesHistory" class="dash-section">
-            <div class="empty-state form-card">
-                <div class="empty-icon"><i class="fa-solid fa-chart-line"></i></div>
-                <h2>No Earnings Yet</h2>
-                <p>Complete your first sale to see your total revenue and history.</p>
+            
+            <div style="background: white; padding: 25px; border-radius: 15px; margin-bottom: 25px; border: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 10px rgba(0,0,0,0.02);">
+                <div>
+                    <h3 style="color: var(--text-muted); font-size: 1rem; margin-bottom: 5px;">Total Earnings</h3>
+                    <h1 id="totalEarningsAmt" style="color: var(--primary); font-size: 2.5rem; font-weight: 800;">₹0</h1>
+                </div>
+                <div style="background: #ecfdf5; color: #10b981; font-size: 2rem; width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; border-radius: 12px;">
+                    <i class="fa-solid fa-sack-dollar"></i>
+                </div>
+            </div>
+
+            <div id="salesListContainer">
+                <div class="empty-state form-card">
+                    <div class="empty-icon"><i class="fa-solid fa-chart-line"></i></div>
+                    <h2>No Sales Yet</h2>
+                </div>
             </div>
         </div>
 
         <div id="profile" class="dash-section">
             <div class="form-card">
-                <div class="card-header">
+                <div class="card-header" style="margin-bottom: 15px;">
                     <div class="header-icon"><i class="fa-solid fa-user-pen"></i></div>
                     <div>
-                        <h3>Edit Profile Details</h3>
-                        <p>Update your personal info, email, and password here.</p>
+                        <h3>Edit Profile</h3>
                     </div>
                 </div>
                 
@@ -146,11 +235,11 @@
                         </div>
                     </div>
                     <div class="input-group">
-                        <label>Account Password</label>
+                        <label>Password</label>
                         <div class="input-wrapper"><i class="fa-solid fa-lock"></i><input type="text" id="editPassword" class="form-input" required></div>
                     </div>
-                    <button type="submit" class="submit-btn" style="background: #3b82f6;">
-                        Save Profile Changes <i class="fa-solid fa-floppy-disk"></i>
+                    <button type="submit" class="submit-btn" style="background: #3b82f6; margin-top: 15px;">
+                        Save Changes
                     </button>
                 </form>
             </div>

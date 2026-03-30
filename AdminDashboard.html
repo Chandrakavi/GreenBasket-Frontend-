@@ -6,6 +6,10 @@
     <title>Super Admin | GreenBasket</title>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
     <link rel="stylesheet" href="adminDashboard.css">
 </head>
 <body>
@@ -21,7 +25,7 @@
             <button class="menu-btn" onclick="switchTab('approvals', this)"><i class="fa-solid fa-user-shield"></i> Pending Approvals <span class="badge" id="pendingBadge">0</span></button>
             <button class="menu-btn" onclick="switchTab('products', this)"><i class="fa-solid fa-leaf"></i> Product Management</button>
             <button class="menu-btn" onclick="switchTab('orders', this)"><i class="fa-solid fa-cart-flatbed"></i> Order Management</button>
-            <button class="menu-btn" onclick="switchTab('delivery', this)"><i class="fa-solid fa-motorcycle"></i> Delivery & Map</button>
+            <button class="menu-btn" onclick="switchTab('delivery', this)"><i class="fa-solid fa-map-location-dot"></i> Live Tracking Map</button>
             <button class="menu-btn" onclick="switchTab('users', this)"><i class="fa-solid fa-users-gear"></i> User Management</button>
             <button class="menu-btn" onclick="switchTab('reports', this)"><i class="fa-solid fa-file-invoice-dollar"></i> Reports</button>
             <button class="menu-btn" onclick="switchTab('settings', this)"><i class="fa-solid fa-gear"></i> Settings</button>
@@ -53,13 +57,10 @@
 
         <div id="approvals" class="admin-section">
             <div class="panel">
-                <h2>New Delivery Partners & Farmers Waiting</h2>
-                <p style="color: #64748b; margin-bottom: 20px;">Users cannot login until you approve them here.</p>
+                <h2>New Users Waiting</h2>
                 <div class="table-responsive">
                     <table class="data-table">
-                        <thead>
-                            <tr><th>Name</th><th>Role</th><th>Phone</th><th>Status</th><th>Action</th></tr>
-                        </thead>
+                        <thead><tr><th>Name</th><th>Role</th><th>Phone</th><th>Status</th><th>Action</th></tr></thead>
                         <tbody id="pendingTableBody"></tbody>
                     </table>
                 </div>
@@ -67,13 +68,34 @@
         </div>
 
         <div id="products" class="admin-section">
+            <div class="panel" style="margin-bottom: 20px; background: #f8fafc; border: 1px solid #cbd5e1;">
+                <h2 style="color: #1e293b; margin-bottom: 15px;"><i class="fa-solid fa-plus-circle"></i> Add New Vegetable</h2>
+                <div style="display: flex; gap: 15px; flex-wrap: wrap; align-items: flex-end;">
+                    <div style="flex: 1; min-width: 150px;">
+                        <label style="display:block; margin-bottom:5px; font-weight:600; color: #475569;">Vegetable Name</label>
+                        <input type="text" id="newVegName" class="form-input" placeholder="e.g. Tomato" style="width:100%; padding:10px; border-radius:8px; border:1px solid #cbd5e1;">
+                    </div>
+                    <div style="flex: 1; min-width: 100px;">
+                        <label style="display:block; margin-bottom:5px; font-weight:600; color: #475569;">Price (₹)</label>
+                        <input type="number" id="newVegPrice" class="form-input" placeholder="e.g. 40" style="width:100%; padding:10px; border-radius:8px; border:1px solid #cbd5e1;">
+                    </div>
+                    <div style="flex: 2; min-width: 250px;">
+                        <label style="display:block; margin-bottom:5px; font-weight:600; color: #475569;">Upload Photo</label>
+                        <input type="file" id="vegImage" accept="image/*" style="width:100%; padding:7px; border-radius:8px; border:1px dashed #3b82f6; background:#eff6ff; color: #1e293b;">
+                    </div>
+                    <div style="flex: 1; min-width: 150px;">
+                        <button id="uploadBtn" onclick="uploadImageAndSaveProduct()" style="width:100%; padding:12px; border-radius:8px; border:none; background:#10b981; color:white; font-weight:bold; cursor:pointer; font-size: 1rem; transition: 0.3s;">
+                            <i class="fa-solid fa-cloud-arrow-up"></i> Save Product
+                        </button>
+                    </div>
+                </div>
+            </div>
+
             <div class="panel">
-                <h2>All Vegetables / Stock</h2>
+                <h2>All Vegetables</h2>
                 <div class="table-responsive">
                     <table class="data-table">
-                        <thead>
-                            <tr><th>Product Name</th><th>Price / KG</th><th>Stock (KG)</th><th>Farmer Name</th><th>Status</th><th>Action</th></tr>
-                        </thead>
+                        <thead><tr><th>Product Name</th><th>Price</th><th>Stock</th><th>Farmer</th><th>Status</th><th>Action</th></tr></thead>
                         <tbody id="productsTableBody"></tbody>
                     </table>
                 </div>
@@ -82,12 +104,10 @@
 
         <div id="orders" class="admin-section">
             <div class="panel">
-                <h2>Live Orders</h2>
+                <h2>Live Orders & Dispatch</h2>
                 <div class="table-responsive">
                     <table class="data-table">
-                        <thead>
-                            <tr><th>Order ID</th><th>Customer</th><th>Items</th><th>Status</th><th>Action</th></tr>
-                        </thead>
+                        <thead><tr><th>Order ID</th><th>Customer</th><th>Items</th><th>Status</th><th>Assign Rider / Action</th></tr></thead>
                         <tbody id="ordersTableBody"></tbody>
                     </table>
                 </div>
@@ -96,16 +116,24 @@
 
         <div id="delivery" class="admin-section">
             <div class="panel">
-                <h2>Assign Delivery Boy</h2>
-                <div class="assign-box">
-                    <p><strong>Order #1001</strong> (To: Anna Nagar) ➡️ </p>
-                    <select class="status-dropdown"><option>Select Delivery Boy</option><option>Ravi (Available)</option><option>Suresh (Busy)</option></select>
-                    <button class="btn-approve">Assign Order</button>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h2 style="margin:0;">Live Rider Tracking 📍</h2>
+                    <span style="background: #dcfce7; color: #16a34a; padding: 8px 15px; border-radius: 10px; font-weight: 800;"><i class="fa-solid fa-signal" style="animation: pulseEffect 2s infinite;"></i> System Active</span>
                 </div>
                 
-                <h3 style="margin-top: 30px; margin-bottom: 15px; color: #0f172a;">Live Tracking Map 📍</h3>
-                <div class="map-placeholder">
-                    <iframe src="https://maps.google.com/maps?q=chennai&t=&z=11&ie=UTF8&iwloc=&output=embed" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                <p style="color: #64748b; margin-bottom: 15px;">Monitor all active delivery partners and their current orders.</p>
+                
+                <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+                    
+                    <div style="flex: 1; min-width: 300px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 16px; padding: 20px; max-height: 500px; overflow-y: auto;">
+                        <h3 style="margin-bottom: 15px; color: #1e293b; font-size: 1.2rem; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px;">Active Riders 🛵</h3>
+                        
+                        <div id="riderListContainer">
+                            </div>
+                    </div>
+                    
+                    <div id="liveMap" style="flex: 2; min-width: 400px; height: 500px; border-radius: 16px; border: 2px solid #cbd5e1; z-index: 1;"></div>
+                    
                 </div>
             </div>
         </div>
@@ -115,9 +143,7 @@
                 <h2>Manage All Users</h2>
                 <div class="table-responsive">
                     <table class="data-table">
-                        <thead>
-                            <tr><th>User Name</th><th>Role</th><th>Phone</th><th>Status</th><th>Action</th></tr>
-                        </thead>
+                        <thead><tr><th>User Name</th><th>Role</th><th>Phone</th><th>Status</th><th>Action</th></tr></thead>
                         <tbody id="usersTableBody"></tbody>
                     </table>
                 </div>
@@ -129,7 +155,7 @@
                 <h2>Business Reports</h2>
                 <div class="stats-grid">
                     <div class="stat-card"><div><h3>2,450</h3><p>Monthly Orders</p></div></div>
-                    <div class="stat-card"><div><h3>₹ 4,50,000</h3><p>Total Revenue (This Month)</p></div></div>
+                    <div class="stat-card"><div><h3>₹ 4,50,000</h3><p>Total Revenue</p></div></div>
                     <div class="stat-card"><div><h3>Tomato 🍅</h3><p>Top Selling Product</p></div></div>
                 </div>
             </div>
@@ -143,16 +169,8 @@
                     <input type="text" value="GreenBasket" class="form-input">
                 </div>
                 <div class="input-group">
-                    <label>Minimum Order Amount (₹)</label>
-                    <input type="number" value="100" class="form-input">
-                </div>
-                <div class="input-group">
                     <label>Fixed Delivery Charge (₹)</label>
                     <input type="number" id="adminDeliveryFeeInput" value="40" class="form-input">
-                </div>
-                <div class="input-group">
-                    <label>Contact Number (Support)</label>
-                    <input type="text" value="+91 98765 43210" class="form-input">
                 </div>
                 <button class="btn-approve" onclick="saveAdminSettings()" style="width: 100%; padding: 15px; font-size: 1rem;">Save Settings</button>
             </div>
@@ -162,12 +180,10 @@
 
     <div id="adminPopup" class="custom-popup">
         <div class="popup-content">
-            <div id="popupIcon" class="popup-icon"><i class="fa-solid fa-circle-info"></i></div>
+            <div id="popupIcon" class="popup-icon"></div>
             <h3 id="popupTitle">Title</h3>
             <p id="popupMessage">Message</p>
-            <div id="popupActionButtons">
-                <button class="popup-btn" onclick="closeAdminPopup()">OK</button>
-            </div>
+            <div id="popupActionButtons"><button class="popup-btn" onclick="closeAdminPopup()">OK</button></div>
         </div>
     </div>
 

@@ -4,136 +4,137 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Customer Dashboard | GreenBasket</title>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    
     <link rel="stylesheet" href="customerShop.css">
 </head>
 <body>
 
     <div id="toastContainer" class="toast-container"></div>
 
-    <aside class="sidebar">
+    <div class="sidebar">
         <div class="logo-area">
-            <div class="logo-icon"><i class="fa-solid fa-leaf"></i></div>
+            <img src="9c0f0416-72fb-490e-a729-2b0096aaa379.jpg" alt="Logo" style="width: 45px; height: 45px; border-radius: 50%; border: 2px solid white;">
             <h2>Green<span>Basket</span></h2>
         </div>
-
-        <nav class="menu-items">
-            <p class="menu-label">MAIN MENU</p>
+        
+        <div class="menu-items">
             <button class="menu-btn active" onclick="switchTab('products', this)"><i class="fa-solid fa-store"></i> Shop Fresh</button>
             <button class="menu-btn" onclick="switchTab('wholesale', this)"><i class="fa-solid fa-boxes-stacked"></i> Wholesale Deals</button>
-            
-            <p class="menu-label" style="margin-top: 20px;">ORDERS & BILLING</p>
             <button class="menu-btn" onclick="switchTab('cart', this)"><i class="fa-solid fa-cart-shopping"></i> My Cart <span class="badge" id="cartCount" style="display:none;">0</span></button>
             <button class="menu-btn" onclick="switchTab('orders', this)"><i class="fa-solid fa-motorcycle"></i> Track Orders</button>
-            
-            <p class="menu-label" style="margin-top: 20px;">ACCOUNT</p>
-            <button class="menu-btn" onclick="switchTab('profile', this)"><i class="fa-solid fa-user-pen"></i> My Profile</button>
-        </nav>
+            <button class="menu-btn" onclick="switchTab('profile', this)"><i class="fa-solid fa-user-pen"></i> Profile</button>
+        </div>
         
         <button class="logout-btn" onclick="logoutUser()"><i class="fa-solid fa-power-off"></i> Logout</button>
-    </aside>
+    </div>
 
-    <main class="main-content">
-        
-        <header class="top-nav">
-            <div class="greeting">
-                <h2 id="welcomeText">Dashboard</h2>
-                <p>Welcome back! Check out today's fresh arrivals.</p>
-            </div>
-            <div class="nav-actions">
-                <div class="role-selector">
-                    <i class="fa-solid fa-user-tag"></i>
-                    <select id="userRole" onchange="updateCartUI()">
-                        <option value="customer">Home Customer</option>
-                        <option value="hotel">Hotel / Shop</option>
-                    </select>
-                </div>
-                <div class="search-bar">
-                    <i class="fa-solid fa-magnifying-glass"></i>
-                    <input type="text" id="searchInput" placeholder="Search vegetables...">
-                </div>
-            </div>
-        </header>
-
-        <section id="products" class="shop-section active">
-            <div class="section-header">
-                <h3>Live Inventory</h3>
-                <span style="color:var(--text-muted); font-size:0.9rem;"><i class="fa-solid fa-circle" style="color:#10b981; font-size:10px;"></i> Real-time stock from farmers</span>
+    <div class="main-content">
+        <div class="top-nav">
+            <div>
+                <h1 id="pageTitle">Shop Fresh</h1>
+                <p style="color: var(--text-muted); font-weight: 600; margin-top: 5px;">Welcome! Check out today's fresh arrivals.</p>
             </div>
             
+            <div class="nav-actions" style="display: flex; gap: 15px; align-items: center;">
+                <div class="search-bar" style="position: relative;">
+                    <i class="fa-solid fa-magnifying-glass" style="position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: var(--text-muted);"></i>
+                    <input type="text" id="searchInput" placeholder="Search vegetables..." style="padding: 12px 15px 12px 40px; border-radius: 12px; border: 1px solid var(--border-color); outline: none; width: 250px; font-weight: 600;">
+                </div>
+                
+                <div class="admin-profile">
+                    <i class="fa-solid fa-bell"></i>
+                    <div class="avatar" id="topAvatar">C</div>
+                    <span id="topName">Customer</span>
+                </div>
+            </div>
+        </div>
+
+        <div id="products" class="admin-section active">
             <div class="product-grid" id="vegGrid">
                 <p style="color:var(--text-muted);"><i class="fa-solid fa-spinner fa-spin"></i> Loading fresh inventory...</p>
             </div>
-        </section>
+        </div>
 
-        <section id="wholesale" class="shop-section">
+        <div id="wholesale" class="admin-section">
             <div class="panel">
-                <div class="section-header">
-                    <h3>Bulk Market (B2B)</h3>
-                </div>
-                <div class="table-wrapper">
-                    <table class="data-table"></table>
+                <h2>Bulk Market (B2B)</h2>
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <tbody id="wholesaleTableBody"></tbody>
+                    </table>
                 </div>
             </div>
-        </section>
+        </div>
 
-        <section id="cart" class="shop-section">
+        <div id="cart" class="admin-section">
             <div class="cart-layout">
-                <div class="cart-items-wrapper">
-                    <h3 style="margin-bottom: 20px;">Shopping Cart (<span id="cartTotal">0</span>)</h3>
+                <div class="panel">
+                    <h2 style="margin-bottom: 20px;">Shopping Cart (<span id="cartTotal">0</span>)</h2>
                     <div id="cartItems"></div>
                 </div>
 
-                <div id="billingSection" class="billing-wrapper" style="display: none;">
-                    <div class="panel billing-panel">
-                        <h3 style="border-bottom: 1px solid var(--border-light); padding-bottom: 15px; margin-bottom: 15px;">Checkout</h3>
+                <div id="billingSection" style="display: none;">
+                    <div class="panel">
+                        <h2 style="border-bottom: 1px solid var(--border-color); padding-bottom: 15px; margin-bottom: 15px;">Checkout</h2>
                         
-                        <div class="location-wrapper" style="display: flex; gap: 8px;">
+                        <div style="display: flex; gap: 8px; margin-bottom: 10px;">
                             <div style="position: relative; width: 100%;">
-                                <div class="location-box">
-                                    <i class="fa-solid fa-map-location-dot"></i>
-                                    <input type="text" id="deliveryAddress" placeholder="Search delivery area..." oninput="handleAddressInput()" autocomplete="off">
+                                <div style="display: flex; align-items: center; background: white; border: 1px solid var(--border-color); padding: 10px 12px; border-radius: 10px;">
+                                    <i class="fa-solid fa-map-location-dot" style="color: var(--text-muted); margin-right: 10px;"></i>
+                                    <input type="text" id="deliveryAddress" placeholder="Search delivery area..." oninput="handleAddressInput()" autocomplete="off" style="border: none; outline: none; width: 100%; font-weight: 600; font-size: 0.95rem;">
                                 </div>
                                 <ul id="addressSuggestions" class="suggestions-list"></ul>
                             </div>
-                            
-                            <button onclick="getUserLiveLocation()" class="auto-locate-btn" title="Use current GPS location">
-                                <i class="fa-solid fa-location-crosshairs"></i>
-                            </button>
+                            <button onclick="getUserLiveLocation()" class="btn-view" style="padding: 10px 15px;" title="Use GPS"><i class="fa-solid fa-location-crosshairs"></i></button>
                         </div>
-                        <p id="distanceMsg" class="distance-msg"></p>
+                        <p id="distanceMsg" style="font-size: 0.8rem; color: var(--primary-dark); font-weight: 700; margin-bottom: 20px;"></p>
 
-                        <div class="bill-summary">
-                            <div class="bill-row"><span>Item Total</span> <strong>₹<span id="cartSubTotal">0</span></strong></div>
-                            <div class="bill-row"><span id="deliveryTypeLabel">Delivery Fee</span> <strong>₹<span id="deliveryChargeDisplay">0</span></strong></div>
-                            <hr class="divider">
-                            <div class="bill-row grand-total"><span>Grand Total</span> <span>₹<span id="finalTotal">0</span></span></div>
+                        <div style="background: #f8fafc; padding: 15px; border-radius: 10px; border: 1px solid var(--border-color); margin-bottom: 20px;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 10px; color: var(--text-muted); font-weight: 600;"><span>Item Total</span> <strong style="color: var(--text-main);">₹<span id="cartSubTotal">0</span></strong></div>
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 10px; color: var(--text-muted); font-weight: 600;"><span id="deliveryTypeLabel">Delivery Fee</span> <strong style="color: var(--text-main);">₹<span id="deliveryChargeDisplay">0</span></strong></div>
+                            <hr style="border: none; border-top: 1px dashed var(--border-color); margin: 15px 0;">
+                            <div style="display: flex; justify-content: space-between; font-size: 1.2rem; font-weight: 800; color: var(--text-main);"><span>Grand Total</span> <span>₹<span id="finalTotal">0</span></span></div>
                         </div>
-                        <button class="btn-primary checkout-btn" onclick="placeOrder()"><i class="fa-solid fa-money-bill-wave"></i> Confirm & Pay</button>
+
+                        <div style="margin-bottom: 20px;">
+                            <h4 style="margin-bottom: 12px; color: var(--text-main); font-size: 1.05rem;">Payment Method</h4>
+                            <div style="display: flex; flex-direction: column; gap: 12px;">
+                                <label style="display: flex; align-items: center; gap: 10px; background: white; padding: 12px 15px; border-radius: 10px; border: 1px solid var(--border-color); cursor: pointer;">
+                                    <input type="radio" name="paymentMode" value="Cash on Delivery" checked style="accent-color: var(--primary); width: 18px; height: 18px;">
+                                    <i class="fa-solid fa-money-bill-wave" style="color: #10b981; font-size: 1.2rem;"></i>
+                                    <span style="font-weight: 700; color: var(--text-main);">Cash on Delivery (COD)</span>
+                                </label>
+                                <label style="display: flex; align-items: center; gap: 10px; background: white; padding: 12px 15px; border-radius: 10px; border: 1px solid var(--border-color); cursor: pointer;">
+                                    <input type="radio" name="paymentMode" value="UPI / Online" style="accent-color: var(--primary); width: 18px; height: 18px;">
+                                    <i class="fa-brands fa-google-pay" style="color: #3b82f6; font-size: 1.4rem;"></i>
+                                    <span style="font-weight: 700; color: var(--text-main);">Pay via UPI / Online</span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <button class="btn-approve" onclick="placeOrder()" style="width: 100%; padding: 15px; font-size: 1.1rem; background: var(--primary); color: white; border: none; border-radius: 10px; cursor: pointer; font-weight: bold;"><i class="fa-solid fa-money-bill-wave"></i> Confirm & Pay</button>
                     </div>
                 </div>
             </div>
-        </section>
+        </div>
 
-        <section id="orders" class="shop-section">
-            <div class="section-header">
-                <h3>Order History & Tracking</h3>
-            </div>
+        <div id="orders" class="admin-section">
             <div id="ordersList" style="display: flex; flex-direction: column; gap: 20px;">
-                <div class="panel empty-state">
-                    <i class="fa-solid fa-clock-rotate-left"></i>
-                    <h3>No Orders Yet</h3>
-                    <p>Your previous orders and live tracking will appear here.</p>
+                <div class="panel" style="text-align: center; padding: 40px;">
+                    <i class="fa-solid fa-clock-rotate-left" style="font-size: 3rem; color: var(--border-color); margin-bottom: 15px;"></i>
+                    <h3 style="color: var(--text-main); margin-bottom: 5px;">No Orders Yet</h3>
+                    <p style="color: var(--text-muted);">Your previous orders and live tracking will appear here.</p>
                 </div>
             </div>
-        </section>
+        </div>
 
-        <section id="profile" class="shop-section">
+        <div id="profile" class="admin-section">
             <div class="panel" style="max-width: 600px;" id="profileContent"></div>
-        </section>
+        </div>
 
-    </main>
+    </div>
 
     <script src="customerShop.js"></script>
 </body>
